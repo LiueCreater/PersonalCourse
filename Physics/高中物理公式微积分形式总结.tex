@@ -1,0 +1,1905 @@
+% !TeX program = xelatex
+% 编译方式：xelatex 连续编译两遍（生成目录与页码）
+\documentclass[11pt,a4paper,fontset=fandol]{ctexart}
+
+% ===== 页面與字体 =====
+\usepackage{geometry}
+\geometry{left=2.1cm,right=2.1cm,top=2.2cm,bottom=2.4cm}
+
+\usepackage{fontspec}
+\setmainfont{TeX Gyre Termes}[BoldFont = TeX Gyre Termes Bold, ItalicFont = TeX Gyre Termes Italic]
+\setsansfont{TeX Gyre Heros}[BoldFont = TeX Gyre Heros Bold]
+% 中文字体由 ctex 的 fandol 字体集提供（TeX Live 自带，Overleaf 可直接编译）
+
+
+
+% ===== 数学与表格 =====
+\usepackage{amsmath,amssymb,calc}
+\usepackage{booktabs,longtable,array,tabularx,multirow,makecell}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[most]{tcolorbox}
+\usepackage[bookmarksnumbered,bookmarksopen]{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=navy,
+  urlcolor=navy,
+  citecolor=navy,
+  pdftitle={高中物理公式的微积分形式总结},
+  pdfsubject={高中物理力学与电磁学公式}
+}
+
+% ===== 颜色 =====
+\definecolor{navy}{HTML}{1F3A5F}
+\definecolor{accent}{HTML}{2E6DA4}
+\definecolor{lightbg}{HTML}{F2F6FA}
+\definecolor{graytext}{HTML}{666666}
+
+% ===== 标题样式（不自动编号，编号已写在标题文字中） =====
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+
+\titleformat{\section}
+  {\Large\bfseries\sffamily\color{navy}}
+  {}{0pt}{}
+  [\vspace{-2pt}{\color{accent}\titlerule[1.2pt]}]
+\titlespacing*{\section}{0pt}{20pt plus 4pt minus 2pt}{12pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\sffamily\color{navy}}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{14pt plus 3pt minus 2pt}{6pt}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\sffamily\color{accent}}
+  {}{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+
+% ===== 页眉页脚 =====
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{graytext} 高中物理公式的微积分形式总结}
+\fancyhead[R]{\small\color{graytext} 力学 · 电磁学}
+\fancyfoot[C]{\small\color{graytext}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+
+% ===== 表格与列表 =====
+\renewcommand{\arraystretch}{1.28}
+\setlength{\tabcolsep}{5pt}
+\AtBeginEnvironment{longtable}{\small}
+\setlist{itemsep=2pt,topsep=3pt,parsep=0pt}
+\allowdisplaybreaks
+\setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{4pt plus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 1pt}
+\providecommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+
+% ===== 引言框 =====
+\newtcolorbox{introbox}{
+  colback=lightbg,
+  colframe=accent,
+  boxrule=0pt,
+  leftrule=2.4pt,
+  arc=1pt,
+  left=10pt,right=10pt,top=8pt,bottom=8pt,
+  fontupper=\normalsize
+}
+
+\begin{document}
+
+\begin{center}
+  {\sffamily\bfseries\color{navy}\fontsize{22pt}{28pt}\selectfont 高中物理公式的微积分形式总结}\\[6pt]
+  {\sffamily\color{accent}\large 力学 · 电磁学（含原始公式与常见二级结论）}
+\end{center}
+\vspace{8pt}
+
+\begin{introbox}
+本讲义将高中物理力学与电磁学的原始定义、基本定律及常见二级结论，统一改写为微分（导数、微分元）与积分（定积分、微元累加）形式。每条均给出“代数形式 — 微积分形式 — 说明/二级结论”，便于理解规律的瞬时本质与积累过程。标注“拓展”的内容为超出高中必修要求、但有助于理解微积分形式的结论；做题时以教材与考试大纲为准。
+\end{introbox}
+
+\vspace{4pt}
+{\small\tableofcontents}
+\newpage
+\subsection{记号与阅读约定}\label{ux8bb0ux53f7ux4e0eux9605ux8bfbux7ea6ux5b9a}
+
+\begin{itemize}
+\tightlist
+\item
+  位置、位移、速度、加速度、力、动量、电场强度等矢量，在公式中以斜体字母表示；矢量方向由坐标系或题意确定。
+\item
+  导数记号：\(\dfrac{dx}{dt}\) 表示量 \(x\) 随时间 \(t\)
+  的瞬时变化率；\(\dfrac{dE_p}{dx}\) 表示势能随位置的变化率。
+\item
+  微分元：\(dx\)、\(dr\)、\(dt\)、\(dS\)、\(dl\)、\(dV\)
+  为对应物理量的无穷小微元。
+\item
+  定积分：\(\displaystyle\int_{a}^{b} f(x)\,dx\) 表示微元 \(f(x)\,dx\)
+  在区间 \([a,b]\) 上的累加；\(\displaystyle\oint\)
+  表示沿闭合路径（或闭合曲面）的积分。
+\item
+  符号约定：\(\Delta\) 表示有限变化量（末态减初态），\(d\)
+  表示无穷小变化量；\(\Phi\) 为通量，\(\omega\) 为角频率，\(\theta\)
+  为角度。
+\item
+  标注``拓展''的内容为超出高中必修要求、但有助于理解微积分形式的结论；做题时以教材与考试大纲为准。
+\end{itemize}
+
+\section{\texorpdfstring{第一篇\hspace{0.45em}力学}{第一篇力学}}\label{ux7b2cux4e00ux7bc7ux529bux5b66}
+
+\subsection{\texorpdfstring{第 1
+章\hspace{0.45em}运动学}{第 1 章运动学}}\label{ux7b2c-1-ux7ae0ux8fd0ux52a8ux5b66}
+
+\subsubsection{1.1
+位置、位移与速度}\label{ux4f4dux7f6eux4f4dux79fbux4e0eux901fux5ea6}
+
+\textbf{原始定义}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+物理量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+代数/几何形式
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+微积分形式
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+位置矢量 & \(\vec r(t)\) & 质点在时刻 \(t\) 的位置 \\
+位移 & \(\Delta \vec r=\vec r(t_2)-\vec r(t_1)\) &
+\(d\vec r=\vec v\,dt\) \\
+瞬时速度 &
+\(\vec v=\lim\limits_{\Delta t\to 0}\dfrac{\Delta \vec r}{\Delta t}\) &
+\(\displaystyle\vec v=\frac{d\vec r}{dt}\) \\
+平均速度 & \(\overline{\vec v}=\dfrac{\Delta \vec r}{\Delta t}\) &
+\(\displaystyle\overline{\vec v}=\frac{1}{\Delta t}\int_{t_1}^{t_2}\vec v(t)\,dt\) \\
+\end{longtable}
+
+\textbf{说明}
+
+\begin{itemize}
+\tightlist
+\item
+  一维直线运动中，速度即位置---时间图像的斜率：\(v=\dfrac{dx}{dt}\)。
+\item
+  一段时间内的位移等于速度---时间图像下方的面积：
+\end{itemize}
+
+\[x(t_2)-x(t_1)=\int_{t_1}^{t_2}v(t)\,dt\]
+
+\subsubsection{1.2 加速度}\label{ux52a0ux901fux5ea6}
+
+\textbf{原始定义}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+物理量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+代数形式
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+微积分形式
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+瞬时加速度 & \(a=\lim\limits_{\Delta t\to 0}\dfrac{\Delta v}{\Delta t}\)
+& \(\displaystyle a=\frac{dv}{dt}=\frac{d^2x}{dt^2}\) \\
+平均加速度 & \(\bar a=\dfrac{\Delta v}{\Delta t}\) &
+\(\displaystyle\bar a=\frac{1}{\Delta t}\int_{t_1}^{t_2}a(t)\,dt\) \\
+\end{longtable}
+
+\textbf{链式变换（一维重要结论）}
+
+利用复合函数求导，加速度可写成速度对位置的导数：
+
+\[a=\frac{dv}{dt}=\frac{dv}{dx}\cdot\frac{dx}{dt}=v\frac{dv}{dx}\]
+
+由此得到速度---位移的积分关系：
+
+\[v\,dv=a\,dx \quad\Longrightarrow\quad \int_{v_0}^{v}v\,dv=\int_{x_0}^{x}a(x)\,dx\]
+
+即
+
+\[\frac{1}{2}v^2-\frac{1}{2}v_0^2=\int_{x_0}^{x}a(x)\,dx\]
+
+\textbf{二级结论}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  速度---时间图像的斜率为加速度；加速度---时间图像下方的面积表示速度变化量：
+  \[\Delta v=\int_{t_1}^{t_2}a(t)\,dt\]
+\item
+  匀变速直线运动三大公式均由积分得到（见 1.3）。
+\end{enumerate}
+
+\subsubsection{1.3
+匀变速直线运动}\label{ux5300ux53d8ux901fux76f4ux7ebfux8fd0ux52a8}
+
+设加速度 \(a\) 为恒量，初速度 \(v_0\)，初始位置 \(x_0\)。
+
+\textbf{由加速度积分求速度}
+
+\[v(t)=v_0+\int_{0}^{t}a\,dt=v_0+at\]
+
+\textbf{由速度积分求位移}
+
+\[x(t)=x_0+\int_{0}^{t}v(t)\,dt=x_0+v_0t+\frac{1}{2}at^2\]
+
+\textbf{消去时间得到速度---位移关系}
+
+\[v^2-v_0^2=2a(x-x_0)\]
+
+\textbf{二级结论（匀变速专用）}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  连续相等时间 \(T\) 内的位移差： \[\Delta x=x_{n+1}-x_n=aT^2\]
+\item
+  某段时间中间时刻的瞬时速度等于该段平均速度：
+  \[v_{t/2}=\bar v=\frac{v_0+v}{2}\]
+\item
+  某段位移中间位置的瞬时速度： \[v_{x/2}=\sqrt{\frac{v_0^2+v^2}{2}}\]
+\item
+  初速度为零时，连续相等时间内位移之比
+  \(1:3:5:\cdots\)；连续相等位移所用时间之比
+  \(1:(\sqrt2-1):(\sqrt3-\sqrt2):\cdots\)。
+\end{enumerate}
+
+\subsubsection{1.4
+曲线运动与圆周运动}\label{ux66f2ux7ebfux8fd0ux52a8ux4e0eux5706ux5468ux8fd0ux52a8}
+
+\textbf{运动的分解}
+
+曲线运动可分解为两个互相垂直的直线分运动，各分量独立积分：
+
+\[x=\int v_x\,dt,\qquad y=\int v_y\,dt\]
+
+平抛运动（水平匀速、竖直自由落体）：
+
+\[v_x=v_0,\qquad v_y=gt,\qquad x=v_0t,\qquad y=\frac{1}{2}gt^2\]
+
+\textbf{圆周运动物理量}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+物理量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+定义
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+微积分形式
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+角速度 & \(\omega=\dfrac{\Delta\theta}{\Delta t}\) &
+\(\displaystyle\omega=\frac{d\theta}{dt}\) \\
+角加速度（拓展） & \(\alpha=\dfrac{\Delta\omega}{\Delta t}\) &
+\(\displaystyle\alpha=\frac{d\omega}{dt}\) \\
+线速度 & \(v=\omega r\) & \(v=r\,\dfrac{d\theta}{dt}\) \\
+向心（法向）加速度 & \(a_n=\dfrac{v^2}{r}=\omega^2r\) &
+方向指向圆心，只改变速度方向 \\
+切向加速度 & \(a_t=\dfrac{dv}{dt}\) & 沿切线方向，只改变速度大小 \\
+\end{longtable}
+
+\textbf{说明}
+
+\begin{itemize}
+\tightlist
+\item
+  一般曲线运动的曲率半径为 \(\rho\) 时，法向加速度
+  \(a_n=\dfrac{v^2}{\rho}\)。
+\item
+  匀速圆周运动：\(a_t=0\)，合加速度即向心加速度；周期
+  \(T=\dfrac{2\pi}{\omega}=\dfrac{2\pi r}{v}\)。
+\end{itemize}
+
+\subsubsection{1.5
+追及与相遇的临界条件}\label{ux8ffdux53caux4e0eux76f8ux9047ux7684ux4e34ux754cux6761ux4ef6}
+
+设两物体的相对速度 \(v_{\mathrm{rel}}=v_1-v_2\)、相对位移
+\(x_{\mathrm{rel}}\)。
+
+\begin{itemize}
+\tightlist
+\item
+  相距最远（或最近）的临界位置：相对速度由正变负（或由负变正），即
+  \[v_{\mathrm{rel}}=0\quad\Longleftrightarrow\quad \frac{dx_{\mathrm{rel}}}{dt}=0\]
+\item
+  相遇条件： \[x_1(t)=x_2(t)\]
+\item
+  刹车类问题须先判断停止时刻，停止后物体不再参与位移积分。
+\end{itemize}
+
+\subsection{\texorpdfstring{第 2
+章\hspace{0.45em}牛顿运动定律}{第 2 章牛顿运动定律}}\label{ux7b2c-2-ux7ae0ux725bux987fux8fd0ux52a8ux5b9aux5f8b}
+
+\subsubsection{2.1
+牛顿第二定律}\label{ux725bux987fux7b2cux4e8cux5b9aux5f8b}
+
+\textbf{原始定律}
+
+\[F_{\text{合}}=ma\]
+
+\textbf{微积分形式（动量形式）}
+
+引入动量 \(p=mv\)，第二定律的普遍形式为
+
+\[F_{\text{合}}=\frac{dp}{dt}=\frac{d(mv)}{dt}\]
+
+质量不变时：
+
+\[F_{\text{合}}=m\frac{dv}{dt}=ma\]
+
+\textbf{分量形式}
+
+\[F_x=m\frac{dv_x}{dt},\qquad F_y=m\frac{dv_y}{dt}\]
+
+\textbf{微分方程形式}
+
+一维变力作用下，质点运动满足二阶微分方程
+
+\[m\frac{d^2x}{dt^2}=F(x,v,t)\]
+
+\subsubsection{2.2
+牛顿第一、第三定律}\label{ux725bux987fux7b2cux4e00ux7b2cux4e09ux5b9aux5f8b}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{第一定律（惯性定律）}：合外力为零时，\(\dfrac{dv}{dt}=0\)，质点保持静止或匀速直线运动。
+\item
+  \textbf{第三定律}：作用力与反作用力等大、反向、共线，分别作用于两个物体；任一瞬时
+  \(F_{12}=-F_{21}\)。
+\end{itemize}
+
+\subsubsection{2.3
+受力分析与平衡}\label{ux53d7ux529bux5206ux6790ux4e0eux5e73ux8861}
+
+\begin{itemize}
+\tightlist
+\item
+  共点力平衡条件：合外力为零，
+  \[\sum \vec F=0\quad\Longleftrightarrow\quad \sum F_x=0,\ \sum F_y=0\]
+\item
+  超重：加速度向上，\(N=m(g+a)\)；失重：加速度向下，\(N=m(g-a)\)；完全失重时
+  \(N=0\)。
+\end{itemize}
+
+\subsubsection{2.4
+常见力学模型的加速度}\label{ux5e38ux89c1ux529bux5b66ux6a21ux578bux7684ux52a0ux901fux5ea6}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+模型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+受力方程
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+加速度结论
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+光滑倾角 \(\theta\) 斜面 & \(mg\sin\theta=ma\) & \(a=g\sin\theta\) \\
+粗糙斜面（摩擦因数 \(\mu\)） & \(mg\sin\theta-\mu mg\cos\theta=ma\) &
+\(a=g(\sin\theta-\mu\cos\theta)\) \\
+水平面上拉力 \(F\)、摩擦力 \(f\) & \(F-f=ma\) & \(a=\dfrac{F-f}{m}\) \\
+竖直悬挂弹簧振子 & \(mg-kx=ma\) & 以平衡位置为原点做简谐运动 \\
+连接体（整体质量 \(M+m\)，外力 \(F\)） & \(F=(M+m)a\) &
+\(a=\dfrac{F}{M+m}\) \\
+\end{longtable}
+
+\textbf{二级结论}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{板块模型临界}：木板与滑块刚好不相对滑动时，二者加速度相同，静摩擦力达到最大值；相对滑动后分别列微分方程。
+\item
+  \textbf{传送带模型}：物体与传送带共速前，摩擦力提供加速度
+  \(a=\mu g\)（水平带）；共速后摩擦力按新的运动状态重新判断。
+\item
+  \textbf{胡克定律}：弹簧弹力与形变量成正比， \[F=-kx\]
+  负号表示弹力方向与形变方向相反；\(x\) 为相对于原长的位移。
+\item
+  \textbf{绳与杆的牵连速度}：不可伸长的绳两端，沿绳方向的速度分量相等，即
+  \[v_{\text{沿绳},1}=v_{\text{沿绳},2}\]
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 3
+章\hspace{0.45em}动量与冲量}{第 3 章动量与冲量}}\label{ux7b2c-3-ux7ae0ux52a8ux91cfux4e0eux51b2ux91cf}
+
+\subsubsection{3.1 冲量}\label{ux51b2ux91cf}
+
+\textbf{原始定义}
+
+恒力的冲量：
+
+\[I=F\,\Delta t\]
+
+\textbf{积分形式（变力冲量）}
+
+力在一段时间内的冲量等于力对时间的积分：
+
+\[\vec I=\int_{t_1}^{t_2}\vec F(t)\,dt\]
+
+冲量为矢量，方向与合外力方向一致；一维情形沿直线取正负。
+
+\subsubsection{3.2 动量定理}\label{ux52a8ux91cfux5b9aux7406}
+
+\textbf{原始形式}
+
+\[I=\Delta p=mv_2-mv_1\]
+
+\textbf{微分与积分形式}
+
+由牛顿第二定律 \(F=\dfrac{dp}{dt}\)，两边对时间积分：
+
+\[\int_{t_1}^{t_2}F\,dt=p_2-p_1=\Delta p\]
+
+微分形式：
+
+\[F\,dt=dp=d(mv)\]
+
+\textbf{分量形式}
+
+\[\int F_x\,dt=m(v_{2x}-v_{1x}),\qquad \int F_y\,dt=m(v_{2y}-v_{1y})\]
+
+\subsubsection{3.3
+动量守恒定律}\label{ux52a8ux91cfux5b88ux6052ux5b9aux5f8b}
+
+\textbf{守恒条件}：系统所受合外力为零（或内力远大于外力、某一方向合外力为零）。
+
+\textbf{守恒式}
+
+\[\sum m_i v_i=\text{常量}\]
+
+两体系统：
+
+\[m_1v_1+m_2v_2=m_1v_1'+m_2v_2'\]
+
+\textbf{微积分表述}
+
+系统总动量 \(P=\sum m_i v_i\)，合外力为零时
+
+\[\frac{dP}{dt}=0\quad\Longrightarrow\quad P=\text{恒量}\]
+
+某一方向（如 \(x\) 方向）合外力为零，则该方向动量分量守恒。
+
+\subsubsection{3.4 碰撞与反冲}\label{ux78b0ux649eux4e0eux53cdux51b2}
+
+\textbf{弹性碰撞}：动量守恒、动能守恒。设入射物体质量 \(m_1\)、初速度
+\(v_0\)，静止靶 \(m_2\)，则
+
+\[v_1'=\frac{m_1-m_2}{m_1+m_2}v_0,\qquad v_2'=\frac{2m_1}{m_1+m_2}v_0\]
+
+碰撞前后相对速度大小不变、方向相反：
+
+\[v_2'-v_1'=v_0\]
+
+\textbf{完全非弹性碰撞}：碰后共速，动能损失最大，
+
+\[v'=\frac{m_1v_0}{m_1+m_2}\]
+
+\textbf{反冲/爆炸}：内力远大于外力，系统动量守恒，分裂后两部分动量等大反向：
+
+\[m_1v_1+m_2v_2=0\]
+
+\subsubsection{3.5
+二级结论与典型模型}\label{ux4e8cux7ea7ux7ed3ux8bbaux4e0eux5178ux578bux6a21ux578b}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{人船模型}：水平方向动量守恒，初始总动量为零，任意时刻
+  \(m_1v_1=m_2v_2\)，对时间积分得位移关系
+  \[m_1x_1=m_2x_2,\qquad x_1+x_2=L\] 其中 \(L\) 为两物体相对位移。
+\item
+  \textbf{流体冲击模型（微元法）}：在 \(\Delta t\) 内冲击的流体质量
+  \[\Delta m=\rho S v\,\Delta t\] 流体对壁面的平均作用力由动量定理求得：
+  \[F=\frac{\Delta p}{\Delta t}=\frac{\Delta m\cdot\Delta v}{\Delta t}\]
+\item
+  \textbf{弹簧连接的双振子}：系统质心匀速运动，相对运动为简谐运动；质心位置
+  \[x_c=\frac{m_1x_1+m_2x_2}{m_1+m_2}\]
+\item
+  \textbf{碰撞临界判断}：碰后若后方物体速度大于前方物体，则将继续相互作用；合理碰撞须满足动量守恒、动能不增加、速度关系符合实际。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 4
+章\hspace{0.45em}功和能}{第 4 章功和能}}\label{ux7b2c-4-ux7ae0ux529fux548cux80fd}
+
+\subsubsection{4.1 功与功率}\label{ux529fux4e0eux529fux7387}
+
+\textbf{元功}
+
+力在无穷小位移 \(d\vec r\) 上做的元功为
+
+\[dW=\vec F\cdot d\vec r=F\cos\theta\,ds\]
+
+\textbf{总功（积分形式）}
+
+\[W=\int_{A}^{B}\vec F\cdot d\vec r=\int_{s}F\cos\theta\,ds\]
+
+\begin{itemize}
+\tightlist
+\item
+  力---位移图像下方的面积即功：\(W=\displaystyle\int_{x_1}^{x_2}F(x)\,dx\)。
+\item
+  恒力做功：\(W=Fs\cos\theta\)。
+\end{itemize}
+
+\textbf{功率}
+
+\[P=\frac{dW}{dt}=\vec F\cdot\vec v=Fv\cos\theta\]
+
+平均功率：
+
+\[\bar P=\frac{W}{\Delta t}=\frac{1}{\Delta t}\int_{0}^{\Delta t}P(t)\,dt\]
+
+\subsubsection{4.2
+动能与动能定理}\label{ux52a8ux80fdux4e0eux52a8ux80fdux5b9aux7406}
+
+\textbf{动能}
+
+\[E_k=\frac{1}{2}mv^2\]
+
+\textbf{微分形式}
+
+\[dE_k=\vec F\cdot d\vec r=F_{\text{合}}\,ds\]
+
+\textbf{积分形式（动能定理）}
+
+合外力对物体做的功等于物体动能的变化：
+
+\[W_{\text{合}}=\int_{x_1}^{x_2}F_{\text{合}}\,dx=\frac{1}{2}mv_2^2-\frac{1}{2}mv_1^2=\Delta E_k\]
+
+\subsubsection{4.3
+势能与保守力}\label{ux52bfux80fdux4e0eux4fddux5b88ux529b}
+
+\textbf{重力势能}
+
+\[E_p=mgh\]
+
+重力做功与路径无关，只改变高度：
+
+\[W_G=-\Delta E_p=mg(h_1-h_2)\]
+
+\textbf{弹性势能}
+
+由胡克定律 \(F=kx\)，外力克服弹力做功，弹性势能为
+
+\[E_p=\int_{0}^{x}kx\,dx=\frac{1}{2}kx^2\]
+
+\textbf{保守力与势能的微分关系（一维）}
+
+保守力等于势能对位置导数的负值：
+
+\[F=-\frac{dE_p}{dx}\]
+
+即
+
+\[dE_p=-F\,dx\]
+
+拓展到二维、三维：保守力沿某方向的分量等于势能沿该方向空间变化率的负值。
+
+\subsubsection{4.4
+机械能守恒与功能原理}\label{ux673aux68b0ux80fdux5b88ux6052ux4e0eux529fux80fdux539fux7406}
+
+\textbf{机械能}
+
+\[E=E_k+E_p\]
+
+\textbf{守恒条件}：只有重力（或弹力）等保守力做功，其他力不做功。
+
+\textbf{守恒式}
+
+\[E_{k1}+E_{p1}=E_{k2}+E_{p2}\]
+
+\textbf{功能原理}
+
+外力与非保守内力做功之和等于系统机械能的变化：
+
+\[W_{\text{外}}+W_{\text{非保内}}=\Delta E=E_2-E_1\]
+
+\subsubsection{4.5
+二级结论与典型模型}\label{ux4e8cux7ea7ux7ed3ux8bbaux4e0eux5178ux578bux6a21ux578b-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{摩擦生热（相对位移做功）}：一对滑动摩擦力产生的热量等于摩擦力乘以相对路程：
+  \[Q=f\cdot s_{\text{相对}}=\int f\,ds_{\mathrm{rel}}\]
+\item
+  \textbf{机车启动}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    额定功率 \(P\) 恒定：\(P=Fv\)，加速度
+    \(a=\dfrac{F-f}{m}=\dfrac{P/v-f}{m}\)；速度增大时牵引力减小，最终匀速。
+  \item
+    最大速度（收尾速度）：牵引力等于阻力，\(F=f\)，故
+    \[v_{\max}=\frac{P}{f}\]
+  \item
+    匀加速启动：牵引力恒定，功率随速度线性增大，达到额定功率后转入变加速阶段。
+  \end{itemize}
+\item
+  \textbf{变力做功的常用算法}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(F-x\) 图像面积：\(W=\int F\,dx\)；
+  \item
+    动能定理：\(W=\Delta E_k\)；
+  \item
+    保守力做功：\(W=-\Delta E_p\)。
+  \end{itemize}
+\item
+  \textbf{绳/杆牵连速度}：沿绳（杆）方向分速度相等，据此把端点速度分解为沿绳与垂直绳分量。
+\item
+  \textbf{圆弧与斜面滑道}：由机械能守恒求最低点（或某位置）速度，再由圆周运动方程求支持力/压力：
+  \[N-mg=m\frac{v^2}{R}\quad(\text{最低点})\]
+\item
+  \textbf{抛体运动的能量描述}：上升过程动能转化为重力势能，最大高度处竖直分速度为零；由
+  \(\dfrac{1}{2}mv_0^2=mgh_{\max}+\dfrac{1}{2}mv_x^2\) 可求高度。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 5
+章\hspace{0.45em}万有引力与天体运动}{第 5 章万有引力与天体运动}}\label{ux7b2c-5-ux7ae0ux4e07ux6709ux5f15ux529bux4e0eux5929ux4f53ux8fd0ux52a8}
+
+\subsubsection{5.1
+万有引力定律}\label{ux4e07ux6709ux5f15ux529bux5b9aux5f8b}
+
+\textbf{原始公式}
+
+\[F=G\frac{m_1m_2}{r^2}\]
+
+其中 \(G\) 为引力常量，\(r\) 为两质点（或两均匀球体球心）间距。
+
+\textbf{引力场强度（拓展）}
+
+质量为 \(M\) 的天体在距离 \(r\) 处产生的引力场强度
+
+\[g(r)=\frac{F}{m}=G\frac{M}{r^2}\]
+
+方向指向天体质心；地面附近 \(g(r)\approx g\)。
+
+\subsubsection{5.2
+引力势能（拓展）}\label{ux5f15ux529bux52bfux80fdux62d3ux5c55}
+
+取无穷远为势能零点，质量 \(m\) 在质量 \(M\) 的引力场中引力势能为
+
+\[E_p=-\frac{GMm}{r}\]
+
+由保守力与势能的微分关系，引力大小为
+
+\[F=-\frac{dE_p}{dr}=\frac{GMm}{r^2}\]
+
+负号表示引力指向 \(r\) 减小的方向。
+
+\subsubsection{5.3
+天体圆周运动方程}\label{ux5929ux4f53ux5706ux5468ux8fd0ux52a8ux65b9ux7a0b}
+
+万有引力提供向心力，对环绕质量 \(m\)、轨道半径 \(r\) 的天体：
+
+\[G\frac{Mm}{r^2}=m\frac{v^2}{r}=m\omega^2r=m\frac{4\pi^2}{T^2}r\]
+
+由此得到环绕量与轨道半径的关系：
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+物理量 & 表达式 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+线速度 & \(v=\sqrt{\dfrac{GM}{r}}\) \\
+角速度 & \(\omega=\sqrt{\dfrac{GM}{r^3}}\) \\
+周期 & \(T=2\pi\sqrt{\dfrac{r^3}{GM}}\) \\
+向心加速度 & \(a_n=G\dfrac{M}{r^2}\) \\
+\end{longtable}
+
+\subsubsection{5.4 开普勒定律}\label{ux5f00ux666eux52d2ux5b9aux5f8b}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{轨道定律}：行星绕太阳运动的轨道为椭圆，太阳位于一个焦点。
+\item
+  \textbf{面积定律}：行星与太阳的连线在相等时间内扫过相等面积（角动量守恒的几何表述）。
+\item
+  \textbf{周期定律}：轨道半长轴 \(a\) 与周期 \(T\) 满足
+  \[\frac{a^3}{T^2}=\text{常量}\]
+\end{enumerate}
+
+\subsubsection{5.5
+二级结论与典型模型}\label{ux4e8cux7ea7ux7ed3ux8bbaux4e0eux5178ux578bux6a21ux578b-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{黄金代换}：地面附近重力等于万有引力，
+  \[mg=G\frac{Mm}{R^2}\quad\Longrightarrow\quad GM=gR^2\]
+\item
+  \textbf{第一宇宙速度}：近地卫星环绕速度（发射的最小环绕速度），
+  \[v_1=\sqrt{gR}=\sqrt{\frac{GM}{R}}\approx 7.9\ \text{km/s}\]
+\item
+  \textbf{轨道高低比较}：轨道半径越大，线速度、角速度、向心加速度越小，周期越长（``高轨低速长周期''）。
+\item
+  \textbf{同步卫星}：周期等于地球自转周期，轨道位于赤道平面，高度与轨道半径确定。
+\item
+  \textbf{双星系统}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    两星角速度（周期）相同，相互的万有引力提供各自向心力；
+  \item
+    轨道半径与质量成反比： \[m_1r_1=m_2r_2,\qquad r_1+r_2=L\]
+  \item
+    共同绕系统质心运动。
+  \end{itemize}
+\item
+  \textbf{天体密度（近地卫星）}：由近地卫星周期 \(T\)，
+  \[\rho=\frac{M}{\frac{4}{3}\pi R^3}=\frac{3\pi}{GT^2}\]
+\item
+  \textbf{卫星变轨}：在转移轨道上，近地点加速、远地点变速；轨道越高，机械能越大；圆轨道上速度越大轨道越低。
+\item
+  \textbf{第一/第二/第三宇宙速度}：7.9 km/s（环绕）、11.2
+  km/s（脱离地球）、16.7 km/s（飞出太阳系）。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 6
+章\hspace{0.45em}机械振动}{第 6 章机械振动}}\label{ux7b2c-6-ux7ae0ux673aux68b0ux632fux52a8}
+
+\subsubsection{6.1
+简谐运动的微分方程}\label{ux7b80ux8c10ux8fd0ux52a8ux7684ux5faeux5206ux65b9ux7a0b}
+
+\textbf{回复力（胡克型）}
+
+\[F=-kx\]
+
+\textbf{运动微分方程}
+
+由牛顿第二定律：
+
+\[m\frac{d^2x}{dt^2}=-kx\]
+
+即
+
+\[\frac{d^2x}{dt^2}+\omega^2x=0,\qquad \omega=\sqrt{\frac{k}{m}}\]
+
+\textbf{运动学解}
+
+\[x=A\cos(\omega t+\varphi)\]
+
+其中 \(A\) 为振幅，\(\varphi\) 为初相位，\(\omega\) 为角频率。
+
+\subsubsection{6.2
+振动速度与加速度}\label{ux632fux52a8ux901fux5ea6ux4e0eux52a0ux901fux5ea6}
+
+对位移求导：
+
+\[v=\frac{dx}{dt}=-A\omega\sin(\omega t+\varphi)\]
+
+再求导：
+
+\[a=\frac{dv}{dt}=\frac{d^2x}{dt^2}=-\omega^2x\]
+
+\textbf{说明}
+
+\begin{itemize}
+\tightlist
+\item
+  加速度大小与位移大小成正比、方向相反：\(a=-\omega^2x\)。
+\item
+  速度最大处位移为零（平衡位置）；速度为零处位移最大（最大位移处）。
+\item
+  周期与频率：
+  \[T=\frac{2\pi}{\omega}=2\pi\sqrt{\frac{m}{k}},\qquad f=\frac{1}{T}\]
+\end{itemize}
+
+\subsubsection{6.3 单摆}\label{ux5355ux6446}
+
+小角度摆动时，切向回复力为重力切向分量。设摆长 \(L\)、摆角
+\(\theta\)，切向运动方程：
+
+\[mL\frac{d^2\theta}{dt^2}=-mg\sin\theta\approx -mg\theta\]
+
+即
+
+\[\frac{d^2\theta}{dt^2}+\frac{g}{L}\theta=0\]
+
+小角度周期：
+
+\[T=2\pi\sqrt{\frac{L}{g}}\]
+
+\subsubsection{6.4 振动能量}\label{ux632fux52a8ux80fdux91cf}
+
+弹簧振子总机械能守恒：
+
+\[E=E_k+E_p=\frac{1}{2}mv^2+\frac{1}{2}kx^2=\frac{1}{2}kA^2\]
+
+\begin{itemize}
+\tightlist
+\item
+  平衡位置：\(E_k\) 最大、\(E_p=0\)；
+\item
+  最大位移处：\(E_p\) 最大、\(E_k=0\)；
+\item
+  振动过程中动能与势能相互转化，总量不变。
+\end{itemize}
+
+\subsubsection{6.5 二级结论}\label{ux4e8cux7ea7ux7ed3ux8bba}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{等效摆长}：悬点到摆动物体质心的距离；复杂摆可由等效摆长求周期。
+\item
+  \textbf{等效重力加速度}：在加速参考点或重力场变化处，以等效重力加速度
+  \(g'\) 替换 \(g\)： \[T=2\pi\sqrt{\frac{L}{g'}}\]
+\item
+  \textbf{竖直方向弹簧振子}：以重力与弹力平衡位置为原点，振动仍为简谐运动，平衡位置处弹簧已有静伸长。
+\item
+  \textbf{受迫振动}：稳定后振动频率等于驱动力频率，与固有频率无关；驱动力频率接近固有频率时发生共振，振幅最大。
+\item
+  \textbf{秒摆}：周期为 2 s 的单摆，摆长约 1 m。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 7
+章\hspace{0.45em}机械波}{第 7 章机械波}}\label{ux7b2c-7-ux7ae0ux673aux68b0ux6ce2}
+
+\subsubsection{7.1 波的描述}\label{ux6ce2ux7684ux63cfux8ff0}
+
+\textbf{波速、波长、周期、频率}
+
+\[v=\lambda f=\frac{\lambda}{T}\]
+
+\textbf{平面简谐波波动方程（沿 \(x\) 正方向传播）}
+
+\[y(x,t)=A\cos\left[\omega\left(t-\frac{x}{v}\right)+\varphi\right]\]
+
+也可写为
+
+\[y=A\cos(\omega t-kx+\varphi),\qquad k=\frac{2\pi}{\lambda}\]
+
+\subsubsection{7.2
+波动方程（微分形式，拓展）}\label{ux6ce2ux52a8ux65b9ux7a0bux5faeux5206ux5f62ux5f0fux62d3ux5c55}
+
+一维小振幅机械波满足二阶偏微分方程
+
+\[\frac{\partial^2 y}{\partial t^2}=v^2\frac{\partial^2 y}{\partial x^2}\]
+
+其中 \(v\) 为波速，由介质性质决定。波在空间上的周期性由波长 \(\lambda\)
+描述，在时间上的周期性由周期 \(T\) 描述。
+
+\subsubsection{7.3
+波的干涉、衍射与多普勒效应}\label{ux6ce2ux7684ux5e72ux6d89ux884dux5c04ux4e0eux591aux666eux52d2ux6548ux5e94}
+
+\textbf{干涉加强/减弱条件}：两列相干波到某点的路程差
+
+\[\Delta r=r_2-r_1\]
+
+\begin{itemize}
+\tightlist
+\item
+  加强（相长干涉）：\(\Delta r=k\lambda\)，振幅为两列振幅之和；
+\item
+  减弱（相消干涉）：\(\Delta r=(2k+1)\dfrac{\lambda}{2}\)，振幅为两列振幅之差。
+\end{itemize}
+
+\textbf{衍射}：波绕过障碍物继续传播的现象；障碍物尺寸与波长相近或更小时衍射明显。
+
+\textbf{多普勒效应（定性）}：波源与观察者相互靠近时接收频率升高，相互远离时接收频率降低。
+
+\subsubsection{7.4 二级结论}\label{ux4e8cux7ea7ux7ed3ux8bba-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{波前传播}：波在 \(\Delta t\) 内传播距离
+  \(\Delta x=v\,\Delta t\)；波形沿传播方向平移。
+\item
+  \textbf{振动方向判断（上下坡法）}：沿波的传播方向，``上坡''段质点向下振动，``下坡''段质点向上振动。
+\item
+  \textbf{叠加原理}：几列波相遇时，介质质点的位移等于各列波单独引起位移的矢量和。
+\item
+  \textbf{反射与折射（定性）}：波遇界面发生反射；进入不同介质时波速改变、波长随之改变，频率不变。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 8
+章\hspace{0.45em}静力学、压强与流体（补充）}{第 8 章静力学、压强与流体（补充）}}\label{ux7b2c-8-ux7ae0ux9759ux529bux5b66ux538bux5f3aux4e0eux6d41ux4f53ux8865ux5145}
+
+\subsubsection{8.1 力矩与杠杆}\label{ux529bux77e9ux4e0eux6760ux6746}
+
+\textbf{力矩}
+
+力对转轴的力矩大小：
+
+\[M=rF\sin\theta\]
+
+其中 \(r\) 为力臂（转轴到力作用线的垂直距离）。
+
+\textbf{力矩的功（积分形式）}
+
+\[W=\int_{\theta_1}^{\theta_2}M\,d\theta\]
+
+\textbf{杠杆平衡条件}
+
+\[\sum M_{\text{顺}}=\sum M_{\text{逆}}\]
+
+\subsubsection{8.2 压强}\label{ux538bux5f3a}
+
+\textbf{定义}
+
+\[p=\frac{dF}{dS}\]
+
+即单位受力面积上的压力；均匀受压时 \(p=\dfrac{F}{S}\)。
+
+\textbf{液体静压强}
+
+由液柱微元平衡，深度 \(h\) 处压强
+
+\[p=\rho gh\]
+
+连通器内同一水平面上压强相等。
+
+\subsubsection{8.3
+浮力（阿基米德原理）}\label{ux6d6eux529bux963fux57faux7c73ux5fb7ux539fux7406}
+
+物体所受浮力等于排开液体的重力，是液体压强沿物体表面积分的结果：
+
+\[F_{\text{浮}}=\rho_{\text{液}}gV_{\text{排}}\]
+
+\begin{itemize}
+\tightlist
+\item
+  漂浮：\(F_{\text{浮}}=G_{\text{物}}\)；
+\item
+  悬浮：\(F_{\text{浮}}=G_{\text{物}}\)，可停留在液体内部；
+\item
+  下沉：\(F_{\text{浮}}<G_{\text{物}}\)。
+\end{itemize}
+
+\subsubsection{8.4
+简单机械与效率}\label{ux7b80ux5355ux673aux68b0ux4e0eux6548ux7387}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{滑轮组}：拉力
+  \(F=\dfrac{G_{\text{物}}+G_{\text{动}}}{n}\)（\(n\)
+  为承担物重的绳子段数）。
+\item
+  \textbf{机械效率}：
+  \[\eta=\frac{W_{\text{有用}}}{W_{\text{总}}}=\frac{W_{\text{有用}}}{W_{\text{有用}}+W_{\text{额外}}}\]
+\item
+  \textbf{斜面}：理想情况下 \(Gh=FL\)；考虑摩擦时效率小于 1。
+\end{itemize}
+
+\section{\texorpdfstring{第二篇\hspace{0.45em}电磁学}{第二篇电磁学}}\label{ux7b2cux4e8cux7bc7ux7535ux78c1ux5b66}
+
+\subsection{\texorpdfstring{第 9
+章\hspace{0.45em}静电场}{第 9 章静电场}}\label{ux7b2c-9-ux7ae0ux9759ux7535ux573a}
+
+\subsubsection{9.1 库仑定律}\label{ux5e93ux4ed1ux5b9aux5f8b}
+
+真空中两个点电荷之间的静电力：
+
+\[F=k\frac{q_1q_2}{r^2}\]
+
+其中 \(k=\dfrac{1}{4\pi\varepsilon_0}\) 为静电力常量，\(r\)
+为两点电荷间距；同种电荷相斥，异种电荷相吸。
+
+\subsubsection{9.2 电场强度}\label{ux7535ux573aux5f3aux5ea6}
+
+\textbf{定义式}
+
+\[\vec E=\frac{\vec F}{q}\]
+
+即电场中某点的电场强度等于置于该点的试探电荷所受电场力与其电荷量之比。
+
+\textbf{点电荷的场强}
+
+\[E=k\frac{Q}{r^2}\]
+
+方向：正电荷场强背离自身，负电荷场强指向自身。
+
+\textbf{场强叠加}：多个点电荷在某点的场强为各点电荷单独产生场强的矢量和：
+
+\[\vec E=\sum_i \vec E_i\]
+
+\subsubsection{9.3
+电场强度通量与高斯定理（拓展）}\label{ux7535ux573aux5f3aux5ea6ux901aux91cfux4e0eux9ad8ux65afux5b9aux7406ux62d3ux5c55}
+
+\textbf{电通量}
+
+\[\Phi_E=\int_{S}\vec E\cdot d\vec S=\int_S E\cos\theta\,dS\]
+
+\textbf{高斯定理}：穿过闭合曲面的电通量等于面内净电荷除以真空介电常数：
+
+\[\oint_{S}\vec E\cdot d\vec S=\frac{Q_{\text{内}}}{\varepsilon_0}\]
+
+\subsubsection{9.4
+电势、电势差与电势能}\label{ux7535ux52bfux7535ux52bfux5deeux4e0eux7535ux52bfux80fd}
+
+\textbf{电势定义}
+
+\[\varphi=\frac{E_p}{q}\]
+
+即单位正电荷在该点具有的电势能；标量，有正负与零点选取。
+
+\textbf{电势差}
+
+\[U_{AB}=\varphi_A-\varphi_B\]
+
+\textbf{电场中两点间电势差的积分形式}
+
+\[U_{AB}=\int_{A}^{B}\vec E\cdot d\vec l\]
+
+\textbf{电场力做功}
+
+\[W_{AB}=qU_{AB}=q(\varphi_A-\varphi_B)=-\Delta E_p\]
+
+\textbf{电势能}
+
+\[E_p=q\varphi\]
+
+电场力做正功，电势能减少；电场力做负功，电势能增加。
+
+\subsubsection{9.5
+场强与电势的微分关系}\label{ux573aux5f3aux4e0eux7535ux52bfux7684ux5faeux5206ux5173ux7cfb}
+
+\textbf{一维关系}
+
+\[E=-\frac{d\varphi}{dx}\]
+
+即场强沿某方向的分量等于电势沿该方向空间变化率的负值；负号表示场强指向电势降低最快的方向。
+
+\textbf{匀强电场}
+
+场强与电势差成正比、与沿场方向距离成反比：
+
+\[U=Ed,\qquad E=\frac{U}{d}\]
+
+\subsubsection{9.6
+电容器与电容}\label{ux7535ux5bb9ux5668ux4e0eux7535ux5bb9}
+
+\textbf{电容定义}
+
+\[C=\frac{Q}{U}\]
+
+\textbf{平行板电容器}
+
+\[C=\frac{\varepsilon_r S}{4\pi kd}=\frac{\varepsilon S}{d}\]
+
+其中 \(S\) 为极板正对面积，\(d\) 为极板间距，\(\varepsilon\)
+为介电常数。
+
+\textbf{电容器储存的电场能（拓展）}
+
+\[E_e=\frac{1}{2}CU^2=\frac{Q^2}{2C}\]
+
+\subsubsection{9.7
+带电粒子在电场中的运动}\label{ux5e26ux7535ux7c92ux5b50ux5728ux7535ux573aux4e2dux7684ux8fd0ux52a8}
+
+\textbf{加速（电场力做功）}
+
+由动能定理：
+
+\[qU=\frac{1}{2}mv^2-\frac{1}{2}mv_0^2\]
+
+初速度为零时：
+
+\[v=\sqrt{\frac{2qU}{m}}\]
+
+\textbf{偏转（类平抛，匀强电场 \(E\)）}
+
+设粒子沿 \(x\) 方向以初速度 \(v_0\) 入射，电场沿 \(y\) 方向：
+
+\begin{itemize}
+\tightlist
+\item
+  加速度： \[a=\frac{qE}{m}=\frac{qU}{md}\]
+\item
+  运动时间： \[t=\frac{L}{v_0}\]
+\item
+  竖直偏转位移： \[y=\frac{1}{2}at^2=\frac{qUL^2}{2mdv_0^2}\]
+\item
+  出射竖直分速度： \[v_y=at=\frac{qUL}{mdv_0}\]
+\item
+  偏转角正切： \[\tan\theta=\frac{v_y}{v_0}=\frac{qUL}{mdv_0^2}\]
+\end{itemize}
+
+\subsubsection{9.8
+二级结论与典型模型}\label{ux4e8cux7ea7ux7ed3ux8bbaux4e0eux5178ux578bux6a21ux578b-3}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{电场线性质}：电场线从正电荷（或无穷远）出发到负电荷（或无穷远）终止；电场线与等势面垂直；沿电场线方向电势降低；电场线疏密表示场强大小。
+\item
+  \textbf{静电平衡}：导体内部场强为零，表面为等势面，净电荷分布在导体外表面；外部电场线垂直于导体表面。
+\item
+  \textbf{电容器动态分析}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    接电源：\(U\) 不变，改变 \(d\)、\(S\)、\(\varepsilon\) 时按
+    \(C=\dfrac{\varepsilon S}{4\pi kd}\) 判断 \(Q\)；
+  \item
+    断开电源：\(Q\) 不变，改变 \(d\)、\(S\) 时判断 \(U\) 与场强。
+  \end{itemize}
+\item
+  \textbf{速度选择器}：电场力与洛伦兹力平衡时匀速通过，\(qE=qvB\)。
+\item
+  \textbf{示波管}：电子经加速电场获得速度，再由偏转电极控制竖直/水平偏转。
+\item
+  \textbf{电荷守恒}：电荷既不能创生也不能消灭，只能在物体间或物体内部转移；系统净电荷总量不变。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 10
+章\hspace{0.45em}恒定电流}{第 10 章恒定电流}}\label{ux7b2c-10-ux7ae0ux6052ux5b9aux7535ux6d41}
+
+\subsubsection{10.1 电流强度}\label{ux7535ux6d41ux5f3aux5ea6}
+
+\textbf{定义}
+
+\[I=\frac{dq}{dt}\]
+
+即单位时间内通过导体横截面的电荷量；恒定电流时 \(I=\dfrac{q}{t}\)。
+
+\textbf{电流微观表达式}
+
+设导体中载流子数密度 \(n\)、电荷量 \(q\)、定向漂移速度 \(v\)、横截面积
+\(S\)，在 \(dt\) 内通过截面的电荷
+
+\[dq=nqSv\,dt\]
+
+故
+
+\[I=nqSv\]
+
+\textbf{电流密度（拓展，微分形式）}
+
+\[j=\frac{I}{S}=\sigma E\]
+
+其中 \(\sigma\) 为电导率，\(j\) 方向与电场方向一致。
+
+\subsubsection{10.2
+电阻与欧姆定律}\label{ux7535ux963bux4e0eux6b27ux59c6ux5b9aux5f8b}
+
+\textbf{电阻定律}
+
+\[R=\rho\frac{L}{S}\]
+
+\(\rho\) 为电阻率，由材料与温度决定；\(L\) 为导体长度，\(S\)
+为横截面积。
+
+\textbf{部分电路欧姆定律}
+
+\[I=\frac{U}{R},\qquad U=IR\]
+
+\subsubsection{10.3
+电功、电功率与焦耳热}\label{ux7535ux529fux7535ux529fux7387ux4e0eux7126ux8033ux70ed}
+
+\textbf{电功}
+
+\[W=UIt\]
+
+\textbf{电功率}
+
+\[P=UI=I^2R=\frac{U^2}{R}\]
+
+\textbf{焦耳定律（积分形式）}
+
+电流通过电阻产生的热量为功率对时间的积分：
+
+\[Q=\int_{0}^{t}I^2R\,dt=I^2Rt\]
+
+纯电阻电路中
+\(W=Q\)；非纯电阻电路（含电动机等）电功大于电热，\(W=Q+E_{\text{机}}\)。
+
+\subsubsection{10.4
+电动势与闭合电路欧姆定律}\label{ux7535ux52a8ux52bfux4e0eux95edux5408ux7535ux8defux6b27ux59c6ux5b9aux5f8b}
+
+\textbf{电动势定义}
+
+非静电力把单位正电荷从负极移到正极所做的功：
+
+\[\varepsilon=\frac{W_{\text{非}}}{q}\]
+
+\textbf{闭合电路欧姆定律}
+
+\[\varepsilon=I(R+r)\]
+
+其中 \(R\) 为外电路电阻，\(r\) 为电源内阻。
+
+\textbf{路端电压}
+
+\[U=\varepsilon-Ir\]
+
+\textbf{功率关系}
+
+\begin{itemize}
+\tightlist
+\item
+  电源总功率：\(P_{\text{总}}=\varepsilon I\)；
+\item
+  电源输出功率：\(P_{\text{出}}=UI\)；
+\item
+  内阻损耗：\(P_{\text{内}}=I^2r\)；
+\item
+  功率守恒：\(P_{\text{总}}=P_{\text{出}}+P_{\text{内}}\)。
+\end{itemize}
+
+\subsubsection{10.5 串并联电路}\label{ux4e32ux5e76ux8054ux7535ux8def}
+
+\textbf{串联}
+
+电流处处相等：\(I=I_1=I_2=\cdots\)；总电压等于各部分电压之和：
+
+\[U=U_1+U_2+\cdots\]
+
+总电阻：
+
+\[R=R_1+R_2+\cdots\]
+
+电压分配与电阻成正比：\(\dfrac{U_1}{U_2}=\dfrac{R_1}{R_2}\)。
+
+\textbf{并联}
+
+各支路电压相等：\(U=U_1=U_2=\cdots\)；总电流等于各支路电流之和：
+
+\[I=I_1+I_2+\cdots\]
+
+总电阻满足：
+
+\[\frac{1}{R}=\frac{1}{R_1}+\frac{1}{R_2}+\cdots\]
+
+电流分配与电阻成反比：\(\dfrac{I_1}{I_2}=\dfrac{R_2}{R_1}\)。
+
+\subsubsection{10.6
+二级结论与典型模型}\label{ux4e8cux7ea7ux7ed3ux8bbaux4e0eux5178ux578bux6a21ux578b-4}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{含容电路稳态}：直流稳态下电容器支路相当于断路，支路电流为零，电容器两端电压等于所并联部分的电压。
+\item
+  \textbf{电源最大输出功率}：外电阻等于内阻时输出功率最大，
+  \[R=r,\qquad P_{\max}=\frac{\varepsilon^2}{4r}\]
+\item
+  \textbf{电源效率}：
+  \[\eta=\frac{P_{\text{出}}}{P_{\text{总}}}=\frac{R}{R+r}\]
+\item
+  \textbf{电表改装}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    电压表：表头串联分压电阻，量程扩大为 \(U=I_g(R_g+R_{\text{串}})\)；
+  \item
+    电流表：表头并联分流电阻，量程扩大为
+    \(I=I_g+\dfrac{I_gR_g}{R_{\text{并}}}\)。
+  \end{itemize}
+\item
+  \textbf{滑动变阻器接法}：限流接法串联接入，电压调节范围较小；分压接法并联分出一部分电压，调节范围大。
+\item
+  \textbf{故障定性判断}：断路处两端电压等于电源电压（通路中）；短路部分电压为零、电流异常增大。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 11
+章\hspace{0.45em}磁场}{第 11 章磁场}}\label{ux7b2c-11-ux7ae0ux78c1ux573a}
+
+\subsubsection{11.1 磁感应强度}\label{ux78c1ux611fux5e94ux5f3aux5ea6}
+
+\textbf{定义（电流元法）}
+
+在垂直于磁场方向放置一小段电流元 \(I\,dl\)，其所受安培力为
+\(dF\)，则磁感应强度
+
+\[B=\frac{dF}{I\,dl}\]
+
+匀强磁场中、通电导线与磁场垂直时：
+
+\[B=\frac{F}{IL}\]
+
+\(B\) 为矢量，方向沿该点磁场方向（小磁针静止时 N 极指向）。
+
+\subsubsection{11.2 磁通量}\label{ux78c1ux901aux91cf}
+
+\textbf{定义（积分形式）}
+
+\[\Phi=\int_{S}\vec B\cdot d\vec S=\int_S B\cos\theta\,dS\]
+
+匀强磁场、平面面积 \(S\) 与法线夹角 \(\theta\)：
+
+\[\Phi=BS\cos\theta\]
+
+\(\Phi\) 为标量，单位韦伯（Wb）；磁感线与平面平行时 \(\Phi=0\)。
+
+\subsubsection{11.3
+安培力（磁场对电流的作用）}\label{ux5b89ux57f9ux529bux78c1ux573aux5bf9ux7535ux6d41ux7684ux4f5cux7528}
+
+\textbf{电流元形式}
+
+\[d\vec F=I\,d\vec l\times\vec B\]
+
+\textbf{匀强磁场中直导线}
+
+\[F=BIL\sin\theta\]
+
+\(\theta\) 为电流方向与磁场方向的夹角；电流与磁场平行时 \(F=0\)，垂直时
+\(F=BIL\)。
+
+方向由左手定则判断：安培力垂直于电流与磁场所决定的平面。
+
+\subsubsection{11.4
+洛伦兹力（磁场对运动电荷的作用）}\label{ux6d1bux4f26ux5179ux529bux78c1ux573aux5bf9ux8fd0ux52a8ux7535ux8377ux7684ux4f5cux7528}
+
+\textbf{公式}
+
+\[\vec F=q\vec v\times\vec B\]
+
+大小：
+
+\[F=qvB\sin\theta\]
+
+\(\theta\) 为速度方向与磁场方向的夹角；速度与磁场平行时 \(F=0\)，垂直时
+\(F=qvB\)。
+
+\begin{itemize}
+\tightlist
+\item
+  洛伦兹力始终与速度垂直，不做功，只改变速度方向；
+\item
+  方向由左手定则判断（负电荷四指指向速度反方向）。
+\end{itemize}
+
+\subsubsection{11.5
+带电粒子在匀强磁场中的圆周运动}\label{ux5e26ux7535ux7c92ux5b50ux5728ux5300ux5f3aux78c1ux573aux4e2dux7684ux5706ux5468ux8fd0ux52a8}
+
+速度垂直于磁场时，洛伦兹力提供向心力：
+
+\[qvB=m\frac{v^2}{r}\]
+
+\textbf{轨道半径}
+
+\[r=\frac{mv}{qB}\]
+
+\textbf{运动周期}
+
+\[T=\frac{2\pi r}{v}=\frac{2\pi m}{qB}\]
+
+周期与粒子速度、轨道半径无关。
+
+\subsubsection{11.6
+电流的磁场（拓展）}\label{ux7535ux6d41ux7684ux78c1ux573aux62d3ux5c55}
+
+\textbf{毕奥---萨伐尔定律（定性）}：直线电流周围的磁场大小与电流成正比、与距离成反比。
+
+\begin{itemize}
+\tightlist
+\item
+  无限长直线电流，距离 \(r\) 处： \[B=\frac{\mu_0 I}{2\pi r}\]
+\item
+  通电螺线管内部：磁场近似匀强磁场，方向沿轴线；
+\item
+  环形电流中心：磁场方向由右手螺旋定则判断。
+\end{itemize}
+
+\subsubsection{11.7
+二级结论与典型模型}\label{ux4e8cux7ea7ux7ed3ux8bbaux4e0eux5178ux578bux6a21ux578b-5}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{速度选择器}：电场与磁场正交，粒子匀速通过时电场力与洛伦兹力平衡，
+  \[qE=qvB\quad\Longrightarrow\quad v=\frac{E}{B}\]
+  只有速度满足该值的粒子能通过。
+\item
+  \textbf{质谱仪}：由轨道半径测比荷，
+  \[r=\frac{mv}{qB}\quad\Longrightarrow\quad \frac{q}{m}=\frac{v}{Br}\]
+\item
+  \textbf{回旋加速器}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    电场加速、磁场偏转，周期 \(T=\dfrac{2\pi m}{qB}\) 与交流电源同步；
+  \item
+    最大动能由 D 形盒半径 \(R\) 决定：
+    \[v_{\max}=\frac{qBR}{m},\qquad E_{k\max}=\frac{q^2B^2R^2}{2m}\]
+  \end{itemize}
+\item
+  \textbf{霍尔效应}：电流 \(I\) 垂直通过厚度为 \(d\)
+  的导体板，磁场垂直板面，载流子数密度 \(n\)，霍尔电压
+  \[U_H=\frac{BI}{nqd}\]
+\item
+  \textbf{平行通电导线}：同向电流相互吸引，反向电流相互排斥；作用力大小与电流乘积成正比、与间距成反比。
+\item
+  \textbf{磁场对通电线圈的力矩（定性）}：线圈在匀强磁场中受磁力矩作用而转动，线圈平面与磁场平行时力矩最大，与磁场垂直时力矩为零。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 12
+章\hspace{0.45em}电磁感应}{第 12 章电磁感应}}\label{ux7b2c-12-ux7ae0ux7535ux78c1ux611fux5e94}
+
+\subsubsection{12.1
+法拉第电磁感应定律}\label{ux6cd5ux62c9ux7b2cux7535ux78c1ux611fux5e94ux5b9aux5f8b}
+
+\textbf{磁通量随时间变化}：\(\Phi=\Phi(t)\)。
+
+\textbf{定律（微分形式）}
+
+感应电动势等于磁通量对时间变化率的负值：
+
+\[\mathcal E=-\frac{d\Phi}{dt}\]
+
+\textbf{平均感应电动势（有限变化）}
+
+\[\overline{\mathcal E}=-\frac{\Delta\Phi}{\Delta t}\]
+
+\textbf{多匝线圈}：总电动势为单匝的 \(N\) 倍，
+
+\[\mathcal E=-N\frac{d\Phi}{dt}\]
+
+负号表示感应电流的方向遵从楞次定律。
+
+\subsubsection{12.2 动生电动势}\label{ux52a8ux751fux7535ux52a8ux52bf}
+
+\textbf{一般积分形式}
+
+导体上各线元以速度 \(\vec v\) 运动时，动生电动势为
+
+\[\mathcal E=\int_{L}(\vec v\times\vec B)\cdot d\vec l\]
+
+\textbf{直杆平动切割（\(v\perp B\perp L\)）}
+
+\[\mathcal E=BLv\]
+
+\textbf{导体棒绕一端在垂直磁场中匀速转动}
+
+设棒长 \(L\)、角速度 \(\omega\)，距转轴 \(l\) 处线速度
+\(v=\omega l\)，对整根棒积分：
+
+\[\mathcal E=\int_{0}^{L}B\omega l\,dl=\frac{1}{2}B\omega L^2\]
+
+\subsubsection{12.3 感生电动势}\label{ux611fux751fux7535ux52a8ux52bf}
+
+回路面积不变、磁场随时间变化时：
+
+\[\mathcal E=-\frac{d\Phi}{dt}=-S\frac{dB}{dt}\]
+
+变化的磁场在周围空间激发感生电场，导体中的自由电荷在感生电场作用下形成感应电流。
+
+\subsubsection{12.4 楞次定律}\label{ux695eux6b21ux5b9aux5f8b}
+
+感应电流的磁场总要阻碍引起感应电流的磁通量变化：
+
+\begin{itemize}
+\tightlist
+\item
+  磁通量增大：感应电流磁场与原磁场反向；
+\item
+  磁通量减小：感应电流磁场与原磁场同向。
+\end{itemize}
+
+\textbf{右手定则}：伸开右手，磁感线穿入手心，拇指指向导体运动方向，四指指向感应电流方向（适用于导体切割磁感线）。
+
+\subsubsection{12.5 自感}\label{ux81eaux611f}
+
+\textbf{自感电动势}
+
+线圈自身电流变化时产生的自感电动势：
+
+\[\mathcal E_L=-L\frac{dI}{dt}\]
+
+\(L\)
+为自感系数（电感），由线圈形状、匝数与磁介质决定；负号表示自感电动势阻碍电流变化。
+
+\textbf{自感磁能（拓展）}
+
+\[E_L=\frac{1}{2}LI^2\]
+
+\subsubsection{12.6
+导体棒切割磁感线的动力学过程}\label{ux5bfcux4f53ux68d2ux5207ux5272ux78c1ux611fux7ebfux7684ux52a8ux529bux5b66ux8fc7ux7a0b}
+
+设棒长 \(L\)、电阻 \(R\)（含回路）、质量 \(m\)，以初速度 \(v_0\)
+在匀强磁场 \(B\) 中沿滑轨运动。
+
+\textbf{感应电流}
+
+\[I=\frac{\mathcal E}{R}=\frac{BLv}{R}\]
+
+\textbf{安培力（阻力）}
+
+\[F_A=BIL=\frac{B^2L^2v}{R}\]
+
+\textbf{动力学微分方程}
+
+\[m\frac{dv}{dt}=-\frac{B^2L^2v}{R}\]
+
+速度随时间指数衰减，最终趋于零（无外力驱动情形）；若存在恒定外力，则趋于某一收尾速度。
+
+\textbf{回路感应电荷量}
+
+\[q=\int_{t_1}^{t_2}I\,dt=\frac{1}{R}\int_{t_1}^{t_2}\frac{d\Phi}{dt}\,dt=\frac{\Delta\Phi}{R}\]
+
+\subsubsection{12.7
+二级结论与典型模型}\label{ux4e8cux7ea7ux7ed3ux8bbaux4e0eux5178ux578bux6a21ux578b-6}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{双杆模型}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    两杆组成的系统所受合外力为零时，系统动量守恒；
+  \item
+    最终两杆共速（回路磁通量不再变化，感应电流为零）；
+  \item
+    由动量守恒与能量守恒求共速速度与焦耳热。
+  \end{itemize}
+\item
+  \textbf{线框穿过磁场}：
+
+  \begin{itemize}
+  \tightlist
+  \item
+    进入、离开磁场时产生感应电流，完全在磁场中时磁通量不变、无感应电流；
+  \item
+    感应电荷量 \(q=\dfrac{\Delta\Phi}{R}\)；
+  \item
+    由能量守恒，克服安培力做功等于回路焦耳热：
+    \[W_{\text{安}}=-Q_{\text{热}}\]
+  \end{itemize}
+\item
+  \textbf{能量转化关系}：外力克服安培力做功，把机械能转化为电能，电流通过电阻再转化为焦耳热；
+  \[\Delta E_{\text{机}}=Q_{\text{热}}\]
+\item
+  \textbf{线圈转动发电}：面积 \(S\)、匝数 \(N\)
+  的线圈在匀强磁场中以角速度 \(\omega\) 转动，感应电动势最大值
+  \[\mathcal E_m=NBS\omega\]
+\item
+  \textbf{滑轨模型位移与电量}：已知磁通量变化与回路电阻，可由
+  \(q=\dfrac{\Delta\Phi}{R}\)
+  反推导体位移；涉及能量时结合动能定理列方程。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 13
+章\hspace{0.45em}交变电流}{第 13 章交变电流}}\label{ux7b2c-13-ux7ae0ux4ea4ux53d8ux7535ux6d41}
+
+\subsubsection{13.1
+正弦交变电流的产生}\label{ux6b63ux5f26ux4ea4ux53d8ux7535ux6d41ux7684ux4ea7ux751f}
+
+线圈在匀强磁场中匀速转动，从中性面开始计时，感应电动势瞬时值：
+
+\[e=\mathcal E_m\sin\omega t\]
+
+电动势最大值：
+
+\[\mathcal E_m=NBS\omega\]
+
+对应电流、电压瞬时值：
+
+\[i=I_m\sin\omega t,\qquad u=U_m\sin\omega t\]
+
+\subsubsection{13.2
+有效值（积分定义）}\label{ux6709ux6548ux503cux79efux5206ux5b9aux4e49}
+
+\textbf{电流有效值}：让交变电流与恒定电流通过相同电阻，相同时间内产生相同热量，该恒定电流值即有效值。由焦耳热积分定义：
+
+\[I=\sqrt{\frac{1}{T}\int_{0}^{T}i^2(t)\,dt}\]
+
+\textbf{正弦交流电}：
+
+\[I=\frac{I_m}{\sqrt2},\qquad U=\frac{U_m}{\sqrt2},\qquad \mathcal E=\frac{\mathcal E_m}{\sqrt2}\]
+
+\subsubsection{13.3
+交变电流的``四值''}\label{ux4ea4ux53d8ux7535ux6d41ux7684ux56dbux503c}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+名称
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+用途
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+瞬时值 & \(e\)、\(i\)、\(u\) 随时间变化的表达式 & 分析某一时刻状态 \\
+最大值 & \(\mathcal E_m\)、\(I_m\)、\(U_m\) & 决定绝缘、耐压设计 \\
+有效值 & 由热量积分定义 & 电功、电热、电表读数、保险丝选择 \\
+平均值 & \(\bar{\mathcal E}=\dfrac{\Delta\Phi}{\Delta t}\) &
+计算通过回路的电荷量 \\
+\end{longtable}
+
+\textbf{平均电荷量}
+
+\[q=\int I\,dt=\bar I\,\Delta t=\frac{\Delta\Phi}{R}\]
+
+\subsubsection{13.4 变压器}\label{ux53d8ux538bux5668}
+
+\textbf{理想变压器电压比}
+
+\[\frac{U_1}{U_2}=\frac{n_1}{n_2}\]
+
+\(n_1\)、\(n_2\) 分别为原、副线圈匝数。
+
+\textbf{功率关系}（理想变压器无损耗）
+
+\[P_{\text{入}}=P_{\text{出}},\qquad U_1I_1=U_2I_2\]
+
+\textbf{电流比}（单副线圈）
+
+\[\frac{I_1}{I_2}=\frac{n_2}{n_1}\]
+
+多副线圈时安匝平衡：
+
+\[n_1I_1=n_2I_2+n_3I_3+\cdots\]
+
+\subsubsection{13.5 远距离输电}\label{ux8fdcux8dddux79bbux8f93ux7535}
+
+\textbf{输送功率}
+
+\[P=UI\]
+
+\textbf{输电线上的功率损耗}
+
+\[\Delta P=I^2R_{\text{线}}=\left(\frac{P}{U}\right)^2R_{\text{线}}\]
+
+\textbf{电压损耗}
+
+\[\Delta U=IR_{\text{线}}\]
+
+提高输送电压 \(U\)
+可减小输电电流，从而降低线路损耗；高压输电后在用户端逐级降压。
+
+\subsubsection{13.6 二级结论}\label{ux4e8cux7ea7ux7ed3ux8bba-2}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{变压器动态分析}：负载变化引起副线圈电流变化，通过功率与安匝关系反推原线圈电流；匝数比不变时电压比不变。
+\item
+  \textbf{感抗与容抗（定性）}：电感对交变电流有阻碍作用，频率越高感抗越大；电容``通交流、隔直流''，频率越高容抗越小。
+\item
+  \textbf{中性面}：线圈平面与磁场垂直位置，此时磁通量最大、感应电动势为零；线圈每转一周两次经过中性面。
+\end{enumerate}
+
+\subsection{\texorpdfstring{第 14
+章\hspace{0.45em}电磁振荡与电磁波（补充）}{第 14 章电磁振荡与电磁波（补充）}}\label{ux7b2c-14-ux7ae0ux7535ux78c1ux632fux8361ux4e0eux7535ux78c1ux6ce2ux8865ux5145}
+
+\subsubsection{14.1 LC 振荡电路}\label{lc-ux632fux8361ux7535ux8def}
+
+\textbf{微分方程}
+
+电容器极板电荷量 \(q\) 满足
+
+\[L\frac{d^2q}{dt^2}+\frac{q}{C}=0\]
+
+即
+
+\[\frac{d^2q}{dt^2}+\frac{1}{LC}q=0\]
+
+\textbf{振荡周期}
+
+\[T=2\pi\sqrt{LC}\]
+
+\textbf{振荡电流}
+
+\[i=\frac{dq}{dt}\]
+
+\subsubsection{14.2
+振荡过程的能量转化}\label{ux632fux8361ux8fc7ux7a0bux7684ux80fdux91cfux8f6cux5316}
+
+\begin{itemize}
+\tightlist
+\item
+  放电过程：电场能转化为磁场能，电流增大；
+\item
+  充电过程：磁场能转化为电场能，电流减小；
+\item
+  理想无损耗时，电场能与磁场能总量守恒，做等幅振荡。
+\end{itemize}
+
+电场能与极板电荷量（电压）相关，磁场能与电流相关。
+
+\subsubsection{14.3 电磁波}\label{ux7535ux78c1ux6ce2}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{麦克斯韦电磁场理论（定性）}：变化的磁场产生电场，变化的电场产生磁场；变化的电磁场由近及远传播形成电磁波。
+\item
+  \textbf{波速、波长、频率}： \[c=\lambda f\] 真空中光速
+  \(c=3.0\times10^8\ \text{m/s}\)。
+\item
+  电磁波为横波，可在真空中传播，传播不需要介质；电磁波携带能量。
+\end{itemize}
+
+\section{附录}\label{ux9644ux5f55}
+
+\subsection{附录 A
+常用物理量与符号表}\label{ux9644ux5f55-a-ux5e38ux7528ux7269ux7406ux91cfux4e0eux7b26ux53f7ux8868}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+符号 & 物理量 & 常用单位 & 说明 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x,\ r,\ s\) & 位置、位移、路程 & m & 矢量为位置/位移，路程为标量 \\
+\(v\) & 速度 & m/s & \(v=dx/dt\) \\
+\(a\) & 加速度 & m/s² & \(a=dv/dt\) \\
+\(F,\ f\) & 力、摩擦力 & N & \(F=ma=dp/dt\) \\
+\(m\) & 质量 & kg & 惯性大小的量度 \\
+\(p\) & 动量 & kg·m/s & \(p=mv\) \\
+\(I\) & 冲量 / 电流 & N·s / A & 冲量 \(\int Fdt\)，电流 \(dq/dt\) \\
+\(W\) & 功 & J & \(W=\int F\cdot dr\) \\
+\(E_k\) & 动能 & J & \(\tfrac12mv^2\) \\
+\(E_p\) & 势能 & J & 重力/弹性/电势能 \\
+\(E\) & 电场强度 & N/C（V/m） & \(E=F/q\) \\
+\(\varphi,\ U\) & 电势、电势差 & V & \(U_{AB}=\int_A^B E\cdot dl\) \\
+\(q,\ Q\) & 电荷量 & C & 载流子电荷 \(q\)，总电荷 \(Q\) \\
+\(C\) & 电容 & F & \(C=Q/U\) \\
+\(B\) & 磁感应强度 & T & \(B=dF/(I\,dl)\) \\
+\(\Phi\) & 磁通量 & Wb & \(\int B\cdot dS\) \\
+\(\mathcal E\) & 感应电动势 & V & \(-d\Phi/dt\) \\
+\(L\) & 自感系数 & H & \(\mathcal E_L=-L\,dI/dt\) \\
+\(R,\ r\) & 电阻、内阻 & Ω & \(R=\rho L/S\) \\
+\(\omega\) & 角速度/角频率 & rad/s & \(d\theta/dt\) \\
+\(T,\ f\) & 周期、频率 & s、Hz & \(T=1/f\) \\
+\(\rho\) & 电阻率/密度 & Ω·m、kg/m³ & 视上下文区分 \\
+\(\varepsilon_0\) & 真空介电常数 & F/m & \(k=1/(4\pi\varepsilon_0)\) \\
+\end{longtable}
+
+\subsection{附录 B
+代数形式与微积分形式对照速查}\label{ux9644ux5f55-b-ux4ee3ux6570ux5f62ux5f0fux4e0eux5faeux79efux5206ux5f62ux5f0fux5bf9ux7167ux901fux67e5}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+主题
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+代数（有限量）形式
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+微积分（瞬时/微元）形式
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+速度 & \(v=\Delta x/\Delta t\) & \(v=dx/dt\) \\
+加速度 & \(a=\Delta v/\Delta t\) & \(a=dv/dt=d^2x/dt^2=v\,dv/dx\) \\
+位移 & \(x=vt\)（匀速） & \(x=\int v\,dt\) \\
+速度变化 & \(\Delta v=a\Delta t\) & \(\Delta v=\int a\,dt\) \\
+牛顿第二定律 & \(F=ma\) & \(F=dp/dt=m\,dv/dt\) \\
+冲量 & \(I=F\Delta t\) & \(I=\int F\,dt\) \\
+功 & \(W=Fs\cos\theta\) & \(W=\int F\cdot dr\) \\
+功率 & \(P=W/\Delta t=Fv\) & \(P=dW/dt=F\cdot v\) \\
+动能 & \(E_k=\tfrac12mv^2\) & \(dE_k=F\cdot dr\) \\
+弹性势能 & \(E_p=\tfrac12kx^2\) & \(E_p=\int_0^x kx\,dx\) \\
+保守力 & \(F=-\Delta E_p/\Delta x\) & \(F=-dE_p/dx\) \\
+电流 & \(I=q/t\) & \(I=dq/dt=nqSv\) \\
+焦耳热 & \(Q=I^2Rt\) & \(Q=\int I^2R\,dt\) \\
+电通量 & \(\Phi_E=ES\cos\theta\) & \(\Phi_E=\int E\cdot dS\) \\
+电势差 & \(U=Ed\)（匀强） & \(U_{AB}=\int_A^B E\cdot dl\) \\
+安培力 & \(F=BIL\sin\theta\) & \(dF=I\,dl\times B\) \\
+磁通量 & \(\Phi=BS\cos\theta\) & \(\Phi=\int B\cdot dS\) \\
+感应电动势 & \(\mathcal E=\Delta\Phi/\Delta t\) &
+\(\mathcal E=-d\Phi/dt\) \\
+动生电动势 & \(\mathcal E=BLv\) &
+\(\mathcal E=\int(v\times B)\cdot dl\) \\
+自感电动势 & \(\mathcal E_L=L\,\Delta I/\Delta t\) &
+\(\mathcal E_L=-L\,dI/dt\) \\
+有效值 & \(I=I_m/\sqrt2\)（正弦） & \(I=\sqrt{(1/T)\int_0^T i^2dt}\) \\
+简谐运动 & \(F=-kx\) & \(m\,d^2x/dt^2=-kx\) \\
+单摆周期 & \(T=2\pi\sqrt{L/g}\) & \(mL\,\theta''=-mg\theta\) \\
+LC 振荡 & \(T=2\pi\sqrt{LC}\) & \(L\,q''+q/C=0\) \\
+\end{longtable}
+
+\subsection{附录 C
+适用条件与易错点清单}\label{ux9644ux5f55-c-ux9002ux7528ux6761ux4ef6ux4e0eux6613ux9519ux70b9ux6e05ux5355}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{匀变速公式}：仅适用于加速度恒定的直线运动；曲线运动、加速度变化时须回到积分形式处理。
+\item
+  \textbf{矢量性}：冲量、动量、功（标量但有正负）、电场强度、磁感应强度等均须先规定正方向；一维问题注意正负号。
+\item
+  \textbf{动能定理 vs
+  动量定理}：涉及位移、功用动能定理（\(W=\Delta E_k\)）；涉及时间、冲量用动量定理（\(I=\Delta p\)）。
+\item
+  \textbf{守恒条件}：动量守恒要求合外力为零（或某方向合外力为零）；机械能守恒要求只有保守力做功，二者条件不可混用。
+\item
+  \textbf{摩擦力做功与生热}：摩擦力对单个物体做功用对地位移；摩擦生热用相对位移（相对路程）。
+\item
+  \textbf{圆周运动向心力}：向心力为效果力，由重力、弹力、摩擦力、电磁力等实际力提供；列方程时
+  \(F_{\text{向}}=mv^2/r\)。
+\item
+  \textbf{天体轨道}：圆轨道公式 \(v=\sqrt{GM/r}\)
+  适用于圆轨道；椭圆轨道近地点、远地点速度不能直接套用该式。
+\item
+  \textbf{电场强度与电势}：场强大处电势不一定高；电势为零处场强不一定为零，二者无必然大小对应关系。
+\item
+  \textbf{电容器接/断电}：接电源时电压不变，断开电源时电荷量不变，动态分析先判这一前提。
+\item
+  \textbf{洛伦兹力不做功}：洛伦兹力始终垂直速度，只改变方向；做功的是电场力或其他外力。
+\item
+  \textbf{感应电动势方向}：先由楞次定律（或右手定则）判断方向，再列电路方程；\(\mathcal E=-d\Phi/dt\)
+  中的负号已包含方向信息。
+\item
+  \textbf{交变电流有效值}：仅正弦交流电满足
+  \(I=I_m/\sqrt2\)；非正弦波形必须由热量积分
+  \(I=\sqrt{(1/T)\int i^2dt}\) 计算。
+\item
+  \textbf{变压器适用范围}：理想变压器公式仅适用于交流、理想（无漏磁、无铜损铁损）情形；直流不能通过变压器变压。
+\item
+  \textbf{微元法使用要点}：取微元时须保证微元内各量可视为恒定，再对微元结果累加（积分）；积分限对应初末状态。
+\end{enumerate}
+
+\emph{本讲义按人教版高中物理知识体系整理，微积分形式用于理解规律本质；考试作答时请按教材规定的公式与符号书写。}
+
+\end{document}
